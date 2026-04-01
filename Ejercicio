@@ -1,0 +1,367 @@
+#Javier Santiago Paez Penagos.
+
+#Univesidad de la salle.
+
+#ejercicio 1
+
+
+promedios = [] #las listas son ese [], pero como vamos a calcular el promedio no se puede rellenar, la informacion la tiene que dar el usuario :)
+
+num_promedios = 4
+
+print(f"Ingrese sus {num_promedios} notas, gracias")
+
+for i in range(num_promedios):
+    while True:
+        try:
+           
+            nota = float(input(f"Diga su nota {i+1}: "))
+            
+            if nota < 0 or nota > 5: 
+                print("La nota debe estar entre 0 y 5, inténtalo de nuevo.")
+            else:
+                promedios.append(nota) 
+                break 
+        except ValueError:
+            print("Entrada no válida. Por favor, ingresa un número.")
+
+
+sumatoria = sum(promedios)
+resultado_promedio = sumatoria / num_promedios
+
+print(f"\nSumatoria de las notas: {sumatoria:,.2f}")
+print(f"Promedio final: {resultado_promedio:,.2f}")
+
+#Ejercicio 2
+notas=[("Ana",4.5),("Luis",2.8),("Santiago",3.9),("María",2.5)];aprobados=[est for est in notas if est[1]>=3.0];reprobados=[est for est in notas if est[1]<3.0];[print(f"{n} aprobó con {nota}") for n,nota in aprobados];[print(f"{n} fue descalificado con {nota}") for n,nota in reprobados]
+
+#Ejercicio 3 
+
+agenda = {}
+
+
+def agregar_contacto(nombre, telefono):
+    agenda[nombre] = telefono
+    print(f"Contacto {nombre} agregado con número {telefono}")
+
+
+def buscar_contacto(nombre):
+    if nombre in agenda:
+        print(f"{nombre}: {agenda[nombre]}")
+    else:
+        print(f"El contacto {nombre} no existe en la agenda.")
+
+
+def eliminar_contacto(nombre):
+    if nombre in agenda:
+        del agenda[nombre]
+        print(f"Contacto {nombre} eliminado.")
+    else:
+        print(f"No se encontró el contacto {nombre}.")
+
+
+while True:
+    print("\n--- Agenda ---")
+    print("1. Agregar contacto")
+    print("2. Buscar contacto")
+    print("3. Eliminar contacto")
+    print("4. Ver todos los contactos")
+    print("5. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        nombre = input("Nombre: ")
+        telefono = input("Teléfono: ")
+        agregar_contacto(nombre, telefono)
+
+    elif opcion == "2":
+        nombre = input("Nombre a buscar: ")
+        buscar_contacto(nombre)
+
+    elif opcion == "3":
+        nombre = input("Nombre a eliminar: ")
+        eliminar_contacto(nombre)
+
+    elif opcion == "4":
+        print("Contactos en la agenda:")
+        for nombre, telefono in agenda.items():
+            print(f"{nombre}: {telefono}")
+
+    elif opcion == "5":
+        print("Saliendo de la agenda. ¡Byeee!")
+        break
+
+    else:
+        print("Opción inválida, intente de nuevo.")
+
+#ejercicio 4
+
+inventario = {
+    "Manzanas": {"precio": 2.500, "cantidad": 10},
+    "Leche": {"precio": 3.000, "cantidad": 5},
+    "Pan": {"precio": 1.500, "cantidad": 20}
+}
+
+
+def agregar_producto(nombre, precio, cantidad):
+    inventario[nombre] = {"precio": precio, "cantidad": cantidad}
+    print(f"Producto {nombre} agregado: precio {precio}, cantidad {cantidad}")
+
+
+def buscar_producto(nombre):
+    if nombre in inventario:
+        datos = inventario[nombre]
+        print(f"{nombre} -> Precio: {datos['precio']}, Cantidad: {datos['cantidad']}")
+    else:
+        print(f"El producto {nombre} no está en el inventario.")
+
+
+def eliminar_producto(nombre):
+    if nombre in inventario:
+        del inventario[nombre]
+        print(f"Producto {nombre} eliminado.")
+    else:
+        print(f"No se encontró el producto {nombre}.")
+
+
+def valor_total():
+    total = sum(datos["precio"] * datos["cantidad"] for datos in inventario.values())
+    print(f"Valor total del inventario: {total}")
+
+
+while True:
+    print("\n--- Inventario ---")
+    print("1. Agregar producto")
+    print("2. Buscar producto")
+    print("3. Eliminar producto")
+    print("4. Ver inventario completo")
+    print("5. Calcular valor total")
+    print("6. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        nombre = input("Nombre del producto: ")
+        precio = float(input("Precio: "))
+        cantidad = int(input("Cantidad: "))
+        agregar_producto(nombre, precio, cantidad)
+
+    elif opcion == "2":
+        nombre = input("Nombre del producto a buscar: ")
+        buscar_producto(nombre)
+
+    elif opcion == "3":
+        nombre = input("Nombre del producto a eliminar: ")
+        eliminar_producto(nombre)
+
+    elif opcion == "4":
+        print("Inventario completo:")
+        for nombre, datos in inventario.items():
+            print(f"{nombre} -> Precio: {datos['precio']}, Cantidad: {datos['cantidad']}")
+
+    elif opcion == "5":
+        valor_total()
+
+    elif opcion == "6":
+        print("Saliendo del inventario. ¡Bye!")
+        break
+
+    else:
+        print("Opción inválida, intente de nuevo.")
+
+#Ejercicio 5
+
+palabras = ["Salle", "Software", "neumococo", "Salle", "Software", "Salle"]
+
+
+repeticion = {}
+
+for palabra in palabras:
+    if palabra in repeticion:
+        repeticion[palabra] += 1
+    else:
+        repeticion[palabra] = 1
+
+
+print("Frecuencia de cada palabra:")
+for palabra, cantidad in repeticion.items():
+    print(f"{palabra}: {cantidad}")
+
+#ejercicio 6
+
+
+temperaturas = {
+    "Bogotá": [18, 20, 19, 17, 21, 22, 19],
+    "Medellín": [25, 27, 26, 28, 29, 30, 27],
+    "Cali": [30, 32, 31, 33, 34, 35, 32]
+}
+
+
+def extremos_ciudad(ciudad, lista_temp):
+    max_temp = max(lista_temp)
+    min_temp = min(lista_temp)
+    print(f"{ciudad} -> Máxima: {max_temp}°C, Mínima: {min_temp}°C")
+
+
+def extremos_semanales():
+    for ciudad, temps in temperaturas.items():
+        extremos_ciudad(ciudad, temps)
+
+
+extremos_semanales()
+
+#Ejercicio 7 
+
+rangos = [
+    (90, 100, "A"),
+    (80, 89, "B"),
+    (70, 79, "C"),
+    (60, 69, "D"),
+    (0, 59, "F")
+]
+
+
+def convertir_nota(nota):
+    for minimo, maximo, letra in rangos:
+        if minimo <= nota <= maximo:
+            return letra
+    return "Nota inválida"
+
+
+estudiantes = [
+    ("Ana", 95),
+    ("Luis", 82),
+    ("Santiago", 74),
+    ("María", 58),
+    ("Carlos", 67)
+]
+
+
+print("Reporte de notas:")
+for nombre, nota in estudiantes:
+    letra = convertir_nota(nota)
+    print(f"{nombre} obtuvo {nota} -> {letra}")
+
+#Ejercicios 8 
+
+carrito = {}
+
+
+def agregar_producto(nombre, precio, cantidad):
+    if nombre in carrito:
+        carrito[nombre]["cantidad"] += cantidad
+    else:
+        carrito[nombre] = {"precio": precio, "cantidad": cantidad}
+    print(f"{cantidad} unidad(es) de {nombre} agregado(s) al carrito.")
+
+
+def aplicar_descuento(porcentaje):
+    for producto in carrito.values():
+        producto["precio"] *= (1 - porcentaje/100)
+    print(f"Se aplicó un descuento del {porcentaje}% a todos los productos.")
+
+
+def calcular_total():
+    total = sum(datos["precio"] * datos["cantidad"] for datos in carrito.values())
+    print(f"Total a pagar: {total:.2f}")
+
+
+def mostrar_carrito():
+    print("\n--- Carrito actual ---")
+    for nombre, datos in carrito.items():
+        print(f"{nombre} -> Precio: {datos['precio']:.2f}, Cantidad: {datos['cantidad']}")
+    print("----------------------")
+
+
+while True:
+    print("\n--- Menú Carrito ---")
+    print("1. Agregar producto")
+    print("2. Mostrar carrito")
+    print("3. Aplicar descuento")
+    print("4. Calcular total")
+    print("5. Salir")
+
+    opcion = input("Seleccione una opción: ")
+
+    if opcion == "1":
+        nombre = input("Nombre del producto: ")
+        precio = float(input("Precio: "))
+        cantidad = int(input("Cantidad: "))
+        agregar_producto(nombre, precio, cantidad)
+
+    elif opcion == "2":
+        mostrar_carrito()
+
+    elif opcion == "3":
+        porcentaje = float(input("Ingrese el porcentaje de descuento: "))
+        aplicar_descuento(porcentaje)
+
+    elif opcion == "4":
+        calcular_total()
+
+    elif opcion == "5":
+        print("Gracias por usar el carrito de compras. ¡Byeee!")
+        break
+
+    else:
+        print("Opción inválida, intente de nuevo.")
+
+#ejercicio 9
+
+productos = [
+    ("Manzana", "Frutas"),
+    ("Banano", "Frutas"),
+    ("Lechuga", "Verduras"),
+    ("Tomate", "Verduras"),
+    ("Leche", "Lácteos"),
+    ("Queso", "Lácteos"),
+    ("Pan", "Panadería")
+]
+
+
+inventario = {}
+
+for producto, categoria in productos:
+    if categoria not in inventario:
+        inventario[categoria] = []   
+    inventario[categoria].append(producto)
+
+
+print("Productos agrupados por categoría:")
+for categoria, lista in inventario.items():
+    print(f"{categoria}: {lista}")
+
+#Ejercicio 10
+
+
+candidatos = ["Ana", "Luis", "Santiago"]
+
+
+votos = ["Ana", "Luis", "Ana", "Santiago", "Luis", "Ana", "Pedro", "Luis", "Ana"]
+
+
+conteo = {candidato: 0 for candidato in candidatos}
+votos_invalidos = 0
+
+
+for voto in votos:
+    if voto in conteo:
+        conteo[voto] += 1
+    else:
+        votos_invalidos += 1
+
+
+total_validos = sum(conteo.values())
+
+
+ganador = max(conteo, key=conteo.get)
+porcentaje = (conteo[ganador] / total_validos) * 100
+
+
+print("Resultados de la votación:")
+for candidato, cantidad in conteo.items():
+    print(f"{candidato}: {cantidad} votos")
+
+print(f"Votos inválidos: {votos_invalidos}")
+print(f"Ganador: {ganador} con {conteo[ganador]} votos ({porcentaje:.2f}%)")
